@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predict Student Performance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='predict.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="background-overlay"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>EduPredict</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/" class="nav-link">Home</a></li>
+                <li><a href="/predict" class="nav-link active">Predict</a></li>
+
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="predict-container">
+            <div class="predict-header">
+                <h1 class="predict-title">Student Performance Prediction</h1>
+                <p class="predict-subtitle">Enter student information to get an accurate performance prediction</p>
+            </div>
+
+            <form method="POST" action="/predict" class="predict-form">
+                <div class="form-sections">
+                    <div class="form-section">
+                        <h3><i class="fas fa-book"></i> Academic Information</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="StudyHours">Study Hours per Week</label>
+                                <input type="number" id="StudyHours" name="StudyHours" min="0" max="50" value="20"
+                                    required>
+                                <span class="form-hint">Hours spent studying per week</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="Attendance">Attendance Rate (%)</label>
+                                <input type="number" id="Attendance" name="Attendance" min="0" max="100" value="75"
+                                    required>
+                                <span class="form-hint">Percentage of classes attended</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="ExamScore">Previous Exam Score</label>
+                                <input type="number" id="ExamScore" name="ExamScore" min="0" max="100" value="75"
+                                    required>
+                                <span class="form-hint">Score from last exam</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="AssignmentCompletion">Assignment Completion (%)</label>
+                                <input type="number" id="AssignmentCompletion" name="AssignmentCompletion" min="0"
+                                    max="100" value="80" required>
+                                <span class="form-hint">Percentage of assignments completed</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-laptop"></i> Learning Resources</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="Resources">Access to Resources</label>
+                                <select id="Resources" name="Resources" required>
+                                    <option value="0">Limited</option>
+                                    <option value="1" selected>Adequate</option>
+                                    <option value="2">Extensive</option>
+                                </select>
+                                <span class="form-hint">Availability of learning materials</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="Internet">Internet Access</label>
+                                <select id="Internet" name="Internet" required>
+                                    <option value="0">No</option>
+                                    <option value="1" selected>Yes</option>
+                                </select>
+                                <span class="form-hint">Reliable internet access</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="EduTech">Educational Technology</label>
+                                <select id="EduTech" name="EduTech" required>
+                                    <option value="0">Minimal</option>
+                                    <option value="1" selected>Regular</option>
+                                    <option value="2">Advanced</option>
+                                </select>
+                                <span class="form-hint">Use of educational technology</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="OnlineCourses">Online Courses Taken</label>
+                                <input type="number" id="OnlineCourses" name="OnlineCourses" min="0" max="20" value="5"
+                                    required>
+                                <span class="form-hint">Number of online courses completed</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-section">
+                        <h3><i class="fas fa-user"></i> Personal Factors</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="Age">Age</label>
+                                <input type="number" id="Age" name="Age" min="16" max="30" value="20" required>
+                                <span class="form-hint">Student's age</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="Gender">Gender</label>
+                                <select id="Gender" name="Gender" required>
+                                    <option value="0">Male</option>
+                                    <option value="1">Female</option>
+                                    <option value="2">Other</option>
+                                </select>
+                                <span class="form-hint">Gender identity</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="LearningStyle">Learning Style</label>
+                                <select id="LearningStyle" name="LearningStyle" required>
+                                    <option value="0">Visual</option>
+                                    <option value="1">Auditory</option>
+                                    <option value="2" selected>Kinesthetic</option>
+                                    <option value="3">Reading/Writing</option>
+                                </select>
+                                <span class="form-hint">Preferred learning method</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="StressLevel">Stress Level</label>
+                                <select id="StressLevel" name="StressLevel" required>
+                                    <option value="0">Low</option>
+                                    <option value="1" selected>Moderate</option>
+                                    <option value="2">High</option>
+                                </select>
+                                <span class="form-hint">Current stress level</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-section">
+                        <h3><i class="fas fa-users"></i> Activities & Engagement</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="Extracurricular">Extracurricular Activities</label>
+                                <select id="Extracurricular" name="Extracurricular" required>
+                                    <option value="0">None</option>
+                                    <option value="1" selected>Some</option>
+                                    <option value="2">Many</option>
+                                </select>
+                                <span class="form-hint">Participation in extracurriculars</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="Motivation">Motivation Level</label>
+                                <select id="Motivation" name="Motivation" required>
+                                    <option value="0">Low</option>
+                                    <option value="1" selected>Moderate</option>
+                                    <option value="2">High</option>
+                                </select>
+                                <span class="form-hint">Academic motivation level</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="Discussions">Participation in Discussions</label>
+                                <select id="Discussions" name="Discussions" required>
+                                    <option value="0">Rarely</option>
+                                    <option value="1" selected>Sometimes</option>
+                                    <option value="2">Frequently</option>
+                                </select>
+                                <span class="form-hint">Class discussion participation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-large">
+                        <i class="fas fa-chart-line"></i>
+                        Predict Performance
+                    </button>
+                    <a href="/" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i>
+                        Back to Home
+                    </a>
+                </div>
+            </form>
+        </div>
+    </main>
+</body>
+
+</html>

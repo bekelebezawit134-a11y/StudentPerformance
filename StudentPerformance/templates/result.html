@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='result.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="background-overlay"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>EduPredict</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/" class="nav-link">Home</a></li>
+                <li><a href="/predict" class="nav-link">Predict</a></li>
+
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="result-container">
+            {% if result %}
+            <div class="result-header">
+                <h1 class="result-title">Prediction Results</h1>
+                <p class="result-subtitle">Based on the provided student information</p>
+            </div>
+
+            <div class="result-main">
+                <div class="prediction-card">
+                    <div class="prediction-score">
+                        <div class="score-circle" style="border-color: {{ result.grade_color }}">
+                            <span class="score-number" style="color: {{ result.grade_color }}">{{ result.prediction
+                                }}</span>
+                        </div>
+                        <div class="score-label">Predicted Score</div>
+                    </div>
+
+                    <div class="grade-category" style="background-color: {{ result.grade_color }}">
+                        <i class="fas fa-award"></i>
+                        <span>{{ result.grade_category }}</span>
+                    </div>
+                </div>
+
+
+                <div class="input-summary">
+                    <h3><i class="fas fa-clipboard-list"></i> Input Summary</h3>
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <label>Study Hours:</label>
+                            <span>{{ result.input_data.StudyHours }}/week</span>
+                        </div>
+                        <div class="summary-item">
+                            <label>Attendance:</label>
+                            <span>{{ result.input_data.Attendance }}%</span>
+                        </div>
+                        <div class="summary-item">
+                            <label>Exam Score:</label>
+                            <span>{{ result.input_data.ExamScore }}</span>
+                        </div>
+                        <div class="summary-item">
+                            <label>Assignments:</label>
+                            <span>{{ result.input_data.AssignmentCompletion }}%</span>
+                        </div>
+                        <div class="summary-item">
+                            <label>Motivation:</label>
+                            <span>{{ ['Low', 'Moderate', 'High'][result.input_data.Motivation|int] }}</span>
+                        </div>
+                        <div class="summary-item">
+                            <label>Stress Level:</label>
+                            <span>{{ ['Low', 'Moderate', 'High'][result.input_data.StressLevel|int] }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-actions">
+                <a href="/predict" class="btn btn-primary">
+                    <i class="fas fa-redo"></i>
+                    New Prediction
+                </a>
+                <a href="/" class="btn btn-secondary">
+                    <i class="fas fa-home"></i>
+                    Back to Home
+                </a>
+            </div>
+
+            {% elif error %}
+            <div class="error-container">
+                <div class="error-card">
+                    <div class="error-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h2>Prediction Error</h2>
+                    <p>{{ error }}</p>
+                    <div class="error-actions">
+                        <a href="/predict" class="btn btn-primary">
+                            <i class="fas fa-redo"></i>
+                            Try Again
+                        </a>
+                        <a href="/" class="btn btn-secondary">
+                            <i class="fas fa-home"></i>
+                            Go Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </main>
+</body>
+
+</html>
